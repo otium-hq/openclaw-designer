@@ -14,4 +14,5 @@ plugins:
         headerPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?: (.*)$'
         breakingHeaderPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?!: (.*)$'
         headerCorrespondence: [type, scope, subject]
-  - "@semantic-release/gitlab"
+  - - "@semantic-release/gitlab"
+    - useJobToken: true
