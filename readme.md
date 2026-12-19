@@ -1,5 +1,7 @@
 # openclaw-designer
 
+![](https://img.shields.io/gitlab/pipeline-status/otium-hq/openclaw-designer?branch=main&logo=gitlab)
+
 Run a dedicated OpenClaw graphic designer inside [Open Design](https://open-design.ai) over ACP. One command installs the launcher, the Open Design agent profile, and the role prompt.
 
 ## What it installs
