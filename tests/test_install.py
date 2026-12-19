@@ -6,7 +6,7 @@ import stat
 import subprocess
 from pathlib import Path
 
-from conftest import INSTALLER, ROLE, WRAPPER, make_stub
+from support import INSTALLER, ROLE, WRAPPER, make_stub
 
 
 def clean_env(home: Path, **overrides: str) -> dict[str, str]:

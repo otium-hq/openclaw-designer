@@ -1,10 +1,8 @@
-"""Shared fixtures for wrapper and installer tests."""
+"""Shared helpers for wrapper and installer tests: paths, a stub openclaw, running the wrapper."""
 
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
-
-import pytest
 
 REPO = Path(__file__).resolve().parent.parent
 WRAPPER = REPO / "bin/openclaw-designer-acp"
@@ -44,29 +42,4 @@ def run_wrapper(
         text=True,
         env=env,
         check=False,
-    )
-
-
-@pytest.fixture
-def harness(tmp_path: Path) -> SimpleNamespace:
-    """Isolated HOME, stub openclaw on PATH, and log paths."""
-    home = tmp_path / "home"
-    home.mkdir()
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    make_stub(bin_dir)
-    args_log = tmp_path / "args.log"
-    env_log = tmp_path / "env.log"
-    env = {
-        "HOME": str(home),
-        "PATH": f"{bin_dir}:/usr/bin:/bin",
-        "STUB_ARGS_LOG": str(args_log),
-        "STUB_ENV_LOG": str(env_log),
-    }
-    return SimpleNamespace(
-        home=home,
-        bin_dir=bin_dir,
-        args_log=args_log,
-        env_log=env_log,
-        env=env,
     )
