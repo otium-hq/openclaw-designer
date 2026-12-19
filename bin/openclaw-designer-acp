@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# ACP launcher for OpenClaw, spawned by Open Design as the "openclaw-designer" agent.
+# stdout is the ACP JSON-RPC channel: diagnostics go to stderr only.
+set -euo pipefail
+
+die() {
+  printf 'openclaw-designer-acp: %s\n' "$*" >&2
+  exit 1
+}
+
+resolve_openclaw() {
+  local bin=""
+  if [ -n "${OPENCLAW_BIN:-}" ]; then
+    bin="$OPENCLAW_BIN"
+  else
+    bin="$(command -v openclaw 2>/dev/null || true)"
+  fi
+  [ -n "$bin" ] || die "openclaw not found on PATH; install it or set OPENCLAW_BIN"
+  [ -x "$bin" ] || die "openclaw is not executable: $bin"
+  printf '%s\n' "$bin"
+}
+
+# OpenClaw reads OPENCLAW_GATEWAY_TOKEN from the environment, so the token never shows up in argv.
+load_gateway_token() {
+  local file="" token=""
+  if [ -n "${OPENCLAW_DESIGNER_TOKEN_FILE:-}" ]; then
+    file="$OPENCLAW_DESIGNER_TOKEN_FILE"
+    [ -r "$file" ] || die "cannot read OPENCLAW_DESIGNER_TOKEN_FILE: $file"
+    token="$(tr -d '\r\n' < "$file")"
+  else
+    for file in "${OPENCLAW_STATE_DIR:-$HOME/.openclaw}/node.systemd.env" "$HOME/.openclaw/.env"; do
+      [ -r "$file" ] || continue
+      token="$(sed -n 's/^[[:space:]]*OPENCLAW_GATEWAY_TOKEN=//p' "$file" | tail -n 1 | tr -d '\r')"
+      [ -n "$token" ] && break
+    done
+  fi
+  # Reason: dotenv files often quote values; unquote one matching pair
+  token="${token#\"}"
+  token="${token%\"}"
+  token="${token#\'}"
+  token="${token%\'}"
+  if [ -n "$token" ]; then
+    export OPENCLAW_GATEWAY_TOKEN="$token"
+  fi
+}
+
+# Open Design probes the runtime version with --version; everything else is an ACP session.
+if [ "$#" -eq 1 ] && [ "$1" = "--version" ]; then
+  exec "$(resolve_openclaw)" --version
+fi
+
+OPENCLAW="$(resolve_openclaw)"
+args=(acp)
+if [ -n "${OPENCLAW_DESIGNER_URL:-}" ]; then
+  args+=(--url "$OPENCLAW_DESIGNER_URL")
+fi
+if [ -n "${OPENCLAW_DESIGNER_SESSION:-}" ]; then
+  args+=(--session "$OPENCLAW_DESIGNER_SESSION")
+elif [ -n "${OPENCLAW_DESIGNER_SESSION_LABEL:-}" ]; then
+  args+=(--session-label "$OPENCLAW_DESIGNER_SESSION_LABEL")
+fi
+if [ -z "${OPENCLAW_GATEWAY_TOKEN:-}" ]; then
+  load_gateway_token
+fi
+
+exec "$OPENCLAW" "${args[@]}" "$@"

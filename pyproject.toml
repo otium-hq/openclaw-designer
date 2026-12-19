@@ -1,0 +1,36 @@
+[project]
+name = "openclaw-designer"
+version = "1.0.0-beta"
+requires-python = "==3.14.3"
+
+# Reason: this repo ships shell scripts and tests, not an importable package
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "poethepoet>=0.49.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "shellcheck-py>=0.11.0.1",
+]
+
+[tool.poe.tasks]
+format = "black ."
+lint = "ruff check"
+shellcheck = "bash -c 'shellcheck install.sh bin/openclaw-designer-acp'"
+checks = ["format", "lint", "shellcheck"]
+cover = "pytest -vv --cov"
+unit = "pytest -vv"
+review = "claude 'run code-reviewer agent against diff for quality and elegance'"
+commit = "bash -c 'uv run poe checks && uv run poe cover && uv run poe review && git add -A && git cz && git push'"
+
+[tool.coverage.run]
+omit = ["tests/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Reason: keep pytest scratch files out of /tmp, which is small on this laptop
+addopts = "--basetemp=.pytest-tmp"

@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv
+.ruff_cache
+.pytest_cache
+.pytest-tmp
+.coverage
+coverage.xml
+junit.xml

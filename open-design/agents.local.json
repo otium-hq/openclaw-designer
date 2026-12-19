@@ -1,0 +1,13 @@
+{
+  "agents": [
+    {
+      "id": "openclaw-designer",
+      "name": "OpenClaw Designer",
+      "baseAgent": "vibe",
+      "bin": "openclaw-designer-acp",
+      "versionArgs": [
+        "--version"
+      ]
+    }
+  ]
+}

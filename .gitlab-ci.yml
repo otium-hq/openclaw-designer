@@ -1,0 +1,39 @@
+stages:
+  - check
+  - release
+  - mirror
+
+checks:
+  stage: check
+  script:
+    - uv run poe checks
+    - uv run pytest -vv --junitxml=junit.xml
+    - uv run poe cover
+    - uv run coverage xml
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    when: always
+    reports:
+      junit: junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+
+release:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - git fetch --prune --prune-tags origin
+    - npx --yes -p semantic-release@25.0.9 -p @semantic-release/commit-analyzer@13.0.1 -p @semantic-release/release-notes-generator@14.1.1 -p @semantic-release/gitlab@13.3.5 semantic-release
+
+mirror:
+  stage: mirror
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: 0
+  script:
+    - git checkout -B main
+    - git push --mirror git@github.com:otium-hq/openclaw-designer.git
+  only:
+    - main

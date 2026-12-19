@@ -1,0 +1,11 @@
+[lint]
+select = ["F", "E", "B", "S", "C90", "N", "UP", "RUF", "PERF", "TRY", "SIM", "D101", "D102", "D103", "PLW", "PLE", "ARG", "ANN"]
+
+ignore = ["S101", "TRY003", "PLR2004", "E501", "UP045"]
+
+[lint.pylint]
+max-args = 5
+max-statements = 30
+
+[lint.per-file-ignores]
+"tests/*.py" = ["S603", "S607", "S105", "D103", "ARG001"]

@@ -1,0 +1,17 @@
+branches:
+  - main
+  - name: beta
+    prerelease: true
+tagFormat: "v${version}"
+plugins:
+  - - "@semantic-release/commit-analyzer"
+    - parserOpts:
+        headerPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?: (.*)$'
+        breakingHeaderPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?!: (.*)$'
+        headerCorrespondence: [type, scope, subject]
+  - - "@semantic-release/release-notes-generator"
+    - parserOpts:
+        headerPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?: (.*)$'
+        breakingHeaderPattern: '^(?:\S+\s+)?(\w*)(?:\(([\w$.*-]*)\))?!: (.*)$'
+        headerCorrespondence: [type, scope, subject]
+  - "@semantic-release/gitlab"
