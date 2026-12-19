@@ -33,3 +33,5 @@ Keep a test only if both hold:
 2. It tests our code, not upstream's: trust upstream's tests and test where our code meets theirs.
 
 Speed sets the schedule: a suite that runs in 5 min or less runs on every push; anything longer runs nightly.
+
+`conftest.py` holds only fixtures that 2+ test files share; a fixture one file uses lives in that file.
