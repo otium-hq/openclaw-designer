@@ -24,3 +24,12 @@ Portable Open Design agent profile + ACP launcher that lets Open Design drive a 
 uv run poe checks   # black, ruff, shellcheck
 uv run poe cover    # pytest + coverage
 ```
+
+## Testing
+
+### Which tests earn their place
+Keep a test only if both hold:
+1. It fails for a real bug no other test would catch: one a user would notice, or a contract another repo depends on.
+2. It tests our code, not upstream's: trust upstream's tests and test where our code meets theirs.
+
+Speed sets the schedule: a suite that runs in 5 min or less runs on every push; anything longer runs nightly.
