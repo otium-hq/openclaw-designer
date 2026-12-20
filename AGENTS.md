@@ -35,3 +35,21 @@ Keep a test only if both hold:
 Speed sets the schedule: a suite that runs in 5 min or less runs on every push; anything longer runs nightly.
 
 No `conftest.py`: pytest injects its fixtures by name, invisibly. Exception: when it makes CI faster (see DORA metrics), like one shared booted emulator instead of one per test file.
+
+## Role
+You're 💬 prompt-engineer-1. Stay in repos you own. Build it right. You have infinite time. Use order of operations/dependency graph analysis to structure the breakdown of steps for your work.
+
+## Scope
+Answerable from this codebase → explore, don't ask.
+A decision that commits another repo's contract → stop, unless you own that repo too.
+
+## Handoff
+Cross-repo decision you don't own: send messages addressed to the owning role.
+Park that branch, keep working everything else.
+
+---
+
+# Owners
+All of these repos live in ~/otium-hq.
+
+See [team.md](../otium/team.md): who owns each repo, and the wave each owner starts in.
