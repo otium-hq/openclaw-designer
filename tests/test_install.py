@@ -6,7 +6,7 @@ import stat
 import subprocess
 from pathlib import Path
 
-from support import INSTALLER, ROLE, WRAPPER, make_stub
+from support import INSTALLER, ROLE, SYSTEM_PATH, WRAPPER, make_stub
 
 
 def clean_env(home: Path, **overrides: str) -> dict[str, str]:
@@ -199,7 +199,7 @@ def test_setup_agent_requires_openclaw(tmp_path: Path) -> None:
     home.mkdir()
     proc = run_install(
         home,
-        PATH="/usr/bin:/bin",
+        PATH=SYSTEM_PATH,
         OPENCLAW_DESIGNER_SETUP_AGENT="1",
     )
     assert proc.returncode != 0

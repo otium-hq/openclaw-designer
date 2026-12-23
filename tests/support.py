@@ -1,5 +1,6 @@
 """Shared helpers for wrapper and installer tests: paths, a stub openclaw, running the wrapper."""
 
+import shutil
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,6 +9,14 @@ REPO = Path(__file__).resolve().parent.parent
 WRAPPER = REPO / "bin/openclaw-designer-acp"
 INSTALLER = REPO / "install.sh"
 ROLE = REPO / "role/AGENTS.md"
+# Reason: a PATH with the basic tools but no openclaw; NixOS keeps them outside /usr/bin
+SYSTEM_PATH = ":".join(
+    dict.fromkeys(
+        str(Path(found).parent)
+        for tool in ("bash", "sed", "tr", "tail", "env", "python3")
+        if (found := shutil.which(tool, path="/usr/bin:/bin") or shutil.which(tool))
+    )
+)
 
 # Reason: stub records argv and environment so tests assert what openclaw acp actually receives
 STUB = """#!/usr/bin/env bash

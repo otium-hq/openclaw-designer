@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from support import make_stub, run_wrapper
+from support import SYSTEM_PATH, make_stub, run_wrapper
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def harness(tmp_path: Path) -> SimpleNamespace:
     env_log = tmp_path / "env.log"
     env = {
         "HOME": str(home),
-        "PATH": f"{bin_dir}:/usr/bin:/bin",
+        "PATH": f"{bin_dir}:{SYSTEM_PATH}",
         "STUB_ARGS_LOG": str(args_log),
         "STUB_ENV_LOG": str(env_log),
     }
@@ -77,7 +77,7 @@ def test_openclaw_bin_override_wins_over_path(
 
 
 def test_missing_openclaw_fails_on_stderr(harness: SimpleNamespace) -> None:
-    proc = run_wrapper(harness, extra_env={"PATH": "/usr/bin:/bin"})
+    proc = run_wrapper(harness, extra_env={"PATH": SYSTEM_PATH})
     assert proc.returncode == 1
     assert proc.stdout == ""
     assert "openclaw not found on PATH" in proc.stderr
